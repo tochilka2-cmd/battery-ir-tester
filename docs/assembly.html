@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сборка тестера 18650</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110d);--ink:light-dark(#1d1610,#efe7de);--mut:light-dark(#6b5d50,#b3a595);--line:light-dark(#e6ded5,#2e261f);--card:light-dark(#f7f3ee,#1e1813);--acc:#2b6fd6;--wood:#3a2718}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:20px}
+h3{font-size:19px;margin:14px 0 6px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--wood);color:#f3ebe2;padding-bottom:12px}
+.hero p{max-width:68ch;color:#dccfbf;margin:12px 0 0;font-size:17px}
+.fig{background:var(--wood);padding:0 max(2vw,8px) 8px}
+.scroll{overflow-x:auto}
+#pic{display:block;width:100%;min-width:860px;max-width:1400px;margin:0 auto;border-radius:14px}
+#pic [data-s]{transition:opacity .25s}
+.steps{background:var(--wood);color:#f3ebe2;padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #6d5643;background:transparent;color:#f3ebe2;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button:focus-visible,.nav button:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-top:22px}
+.now h3{font-size:clamp(22px,2.6vw,30px);margin:0 0 8px;color:#fff}
+.now p{margin:0;max-width:72ch;font-size:17px;color:#e8ddcf}
+.nav{display:flex;gap:8px}
+.nav button{font:600 15px Inter,sans-serif;min-height:44px;min-width:110px;border-radius:10px;border:0;background:#f3ebe2;color:#2a1c11;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border-radius:14px;padding:16px}
+.card svg{display:block;width:100%;border-radius:10px;background:#a8743f}
+.card p{margin:6px 0 0;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:36px}
+ol,ul{margin:0;padding-left:22px}li{margin:0 0 10px}
+li b{color:var(--ink)}
+.warn{border-top:3px solid #d63a2f;padding-top:14px}
+.need{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.need span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){.now{grid-template-columns:1fr}.nav button{flex:1}}
+@media(prefers-reduced-motion:reduce){#pic [data-s]{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Тестер 18650: что куда паять</h1>
+<p>Ваш набор сверху, как на столе: банка, два магнита, резистор 10W2R7J, транзистор CEP703AL и Wemos D1 mini. Выберите шаг под рисунком: нужные провода и пайки подсветятся, остальное потускнеет.</p>
+</div></header>
+
+<div class="fig"><div class="scroll">
+<svg id="pic" viewBox="0 0 1270 700" role="img" aria-label="Вид сверху на собранный тестер с проводами">
+<defs>
+<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.0022 0.085" numOctaves="4" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .26 0 0 0 0 .15 0 0 0 0 .06 1.7 0 0 0 -.62"/></filter>
+<filter id="grain2" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.01 0.3" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .75 1.2 0 0 0 -.75"/></filter>
+<filter id="dsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="5" dy="8" stdDeviation="4.5" flood-color="#1a0c03" flood-opacity=".5"/></filter>
+<filter id="shw" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="3" dy="5" stdDeviation="2.2" flood-color="#1a0c03" flood-opacity=".45"/></filter>
+<linearGradient id="bat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d6f6"/><stop offset=".35" stop-color="#b3aee8"/><stop offset="1" stop-color="#7a74c2"/></linearGradient>
+<linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".45" stop-color="#9c9c9a"/><stop offset=".7" stop-color="#d8d8d6"/><stop offset="1" stop-color="#7d7d7b"/></linearGradient>
+<linearGradient id="metx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1f1ef"/><stop offset=".5" stop-color="#a3a3a1"/><stop offset="1" stop-color="#dcdcda"/></linearGradient>
+<linearGradient id="tin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4d6d8"/><stop offset="1" stop-color="#8e9194"/></linearGradient>
+<linearGradient id="cer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ecebe6"/><stop offset="1" stop-color="#c9c5bb"/></linearGradient>
+<linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a73d8"/><stop offset="1" stop-color="#174d9e"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#111112"/></linearGradient>
+<linearGradient id="res" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ddb5"/><stop offset=".5" stop-color="#d9b88a"/><stop offset="1" stop-color="#a88457"/></linearGradient>
+<radialGradient id="sol" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#c7c9cc"/><stop offset="1" stop-color="#6f7276"/></radialGradient>
+<radialGradient id="gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#8f6d22"/></radialGradient>
+</defs>
+<rect width="1270" height="700" fill="#b27c47"/>
+<rect width="1270" height="700" filter="url(#grain)"/>
+<rect width="1270" height="700" filter="url(#grain2)" opacity=".35"/>
+<path d="M0 248 L1270 232 M0 505 L1270 488" stroke="#4b2e17" stroke-width="2" opacity=".45"/>
+<g id="parts"></g>
+</svg>
+</div></div>
+
+<section class="band steps" aria-label="Шаги сборки"><div class="in">
+<div class="chips" id="chips"></div>
+<div class="now">
+<div><h3 id="sh">Общий вид</h3><p id="sp"></p></div>
+<div class="nav"><button id="prev">Назад</button><button id="next">Далее</button></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Три пайки крупным планом</h2>
+<div class="cards">
+<div class="card">
+<svg viewBox="0 0 420 320" role="img" aria-label="Транзистор надписью к себе, ноги G D S, резистор 15.8 кОм дугой между G и S">
+<rect x="150" y="14" width="120" height="52" rx="4" fill="url(#met)"/><circle cx="210" cy="40" r="12" fill="#6b4524"/>
+<rect x="150" y="62" width="120" height="96" rx="3" fill="url(#blk)"/>
+<text x="210" y="105" text-anchor="middle" font-family="Inter" font-weight="600" font-size="17" fill="#e6e6e6">CEP703AL</text>
+<text x="210" y="128" text-anchor="middle" font-family="Inter" font-size="13" fill="#bdbdbd">CET</text>
+<g fill="url(#metx)"><rect x="174" y="158" width="10" height="16"/><rect x="205" y="158" width="10" height="16"/><rect x="236" y="158" width="10" height="16"/><rect x="177" y="174" width="5" height="92"/><rect x="208" y="174" width="5" height="92"/><rect x="239" y="174" width="5" height="92"/></g>
+<path d="M179 236 C179 192 241 192 241 236" fill="none" stroke="#c8c8c8" stroke-width="2.5"/>
+<path d="M179 236 C179 220 181 210 186 203" fill="none" stroke="#202020" stroke-width="7" stroke-linecap="round"/>
+<path d="M241 236 C241 220 239 210 234 203" fill="none" stroke="#202020" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(210 196)"><rect x="-17" y="-7" width="34" height="14" rx="6" fill="url(#res)"/><rect x="-11" y="-7" width="3" height="14" fill="#6d3b1f"/><rect x="-5" y="-7" width="3" height="14" fill="#1b1b1b"/><rect x="1" y="-7" width="3" height="14" fill="#ef7d1a"/><rect x="10" y="-7" width="3" height="14" fill="#c9a227"/></g>
+<circle cx="179.5" cy="238" r="6" fill="url(#sol)"/><circle cx="241.5" cy="238" r="6" fill="url(#sol)"/>
+<path d="M180 266 C178 285 150 290 120 300" fill="none" stroke="#f08a24" stroke-width="4"/>
+<path d="M210 266 L210 312" fill="none" stroke="#d63a2f" stroke-width="6"/>
+<path d="M241 266 C243 285 270 292 300 302" fill="none" stroke="#2f7fd8" stroke-width="5"/>
+<g font-family="Inter" font-weight="600" font-size="16" fill="#fff" text-anchor="middle"><text x="164" y="258">G</text><text x="225" y="290">D</text><text x="257" y="258">S</text></g>
+<g font-family="Inter" font-size="13" fill="#fff"><text x="290" y="196">15.8 кОм дугой</text><text x="290" y="213">над ногой D</text><text x="290" y="240">термоусадка</text><text x="290" y="256">на выводах</text><text x="18" y="296">к D1 через</text><text x="18" y="312">49.5 Ом</text><text x="318" y="300">к минусу</text></g>
+</svg>
+<h3>Транзистор: надписью к себе</h3>
+<p>Ноги слева направо G, D, S. Резистор 15.8 кОм паяется к крайним ногам и не должен касаться средней.</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 420 320" role="img" aria-label="Магнит с пластиной: два провода припаяны отдельными каплями">
+<circle cx="140" cy="165" r="84" fill="#5b3a1e" opacity=".35" transform="translate(8 10)"/>
+<circle cx="140" cy="165" r="84" fill="url(#met)"/>
+<circle cx="140" cy="165" r="66" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<rect x="120" y="138" width="200" height="54" rx="4" fill="url(#tin)"/>
+<path d="M276 158 C330 150 360 100 410 92" fill="none" stroke="#1f5fa8" stroke-width="10"/>
+<path d="M276 158 C330 150 360 100 410 92" fill="none" stroke="#3b8be6" stroke-width="7"/>
+<path d="M305 178 C350 190 370 240 410 250" fill="none" stroke="#c9a400" stroke-width="5"/>
+<path d="M305 178 C350 190 370 240 410 250" fill="none" stroke="#f5d02e" stroke-width="3"/>
+<ellipse cx="272" cy="158" rx="16" ry="11" fill="url(#sol)"/>
+<ellipse cx="304" cy="179" rx="11" ry="8" fill="url(#sol)"/>
+<g font-family="Inter" font-size="13" fill="#fff"><text x="250" y="60">толстый провод</text><text x="250" y="76">нагрузки</text><text x="196" y="275">тонкий провод замера:</text><text x="196" y="291">своя отдельная капля</text></g>
+</svg>
+<h3>Магнит: два провода, две капли</h3>
+<p>Синий провод нагрузки и тонкий провод замера паяйте к пластине разными точками. Ещё лучше сделать для тонкого провода отдельный маленький контакт прямо на торец банки: тогда в замер не попадёт сопротивление стыка магнита с банкой.</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 420 320" role="img" aria-label="Провод загнут крючком вокруг ноги, пропаян, термоусадка сдвинута в сторону">
+<rect x="232" y="10" width="12" height="300" fill="url(#metx)"/>
+<path d="M30 170 L196 170" stroke="#1f5fa8" stroke-width="16" stroke-linecap="round"/>
+<path d="M30 170 L196 170" stroke="#3b8be6" stroke-width="12" stroke-linecap="round"/>
+<rect x="70" y="160" width="70" height="20" rx="4" fill="#222" opacity=".88"/>
+<path d="M196 170 L226 170 C254 170 256 150 238 148" fill="none" stroke="#d98c4a" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="238" cy="164" rx="20" ry="26" fill="url(#sol)" opacity=".9"/>
+<path d="M140 132 L196 132" stroke="#fff" stroke-width="2"/><path d="M188 125 L198 132 L188 139" fill="none" stroke="#fff" stroke-width="2"/>
+<g font-family="Inter" font-size="13" fill="#fff"><text x="38" y="215">термоусадку надеть</text><text x="38" y="231">до пайки, потом надвинуть</text><text x="38" y="247">на пайку и прогреть</text><text x="270" y="140">крючок вокруг</text><text x="270" y="156">ноги, 2–3 с</text><text x="270" y="172">паяльником</text><text x="270" y="200">капля гладкая</text><text x="270" y="216">и блестящая</text></g>
+</svg>
+<h3>Как выглядит правильная пайка</h3>
+<p>Облудите провод и ногу с флюсом, загните провод крючком, прогрейте 2–3 секунды. Хорошая капля гладкая и блестящая, а не серая и комковатая.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in two">
+<div>
+<h2>Как паять</h2>
+<ol>
+<li><b>Без банки.</b> Пока паяете, банка лежит в стороне, магниты ни к чему не прилеплены.</li>
+<li><b>Магниты не перегревать.</b> Неодим слабеет от нагрева. Паяйте только к пластине и быстро, 2–3 секунды на каплю.</li>
+<li><b>Сначала облудить.</b> Кончик провода и ногу смочите флюсом и покройте тонким слоем припоя, потом соединяйте.</li>
+<li><b>Термоусадку надеть заранее.</b> На каждый провод к ногам транзистора и на выводы резисторов, иначе потом не наденется.</li>
+<li><b>Пины платы.</b> Паяйте сверху, капля не должна перескочить на соседний пин. Если сомневаетесь, прозвоните соседние пины мультиметром.</li>
+<li><b>Не шевелить 3 секунды</b> после пайки, пока припой застывает.</li>
+</ol>
+</div>
+<div>
+<h2>Что понадобится</h2>
+<div class="need"><span>49.5 Ом (47 Ом–1 кОм)</span><span>15.8 кОм (4.7–470 кОм)</span><span>329 кОм (100–330 кОм)</span><span>провод 0.5 мм² для D</span><span>тонкий провод ×2</span><span>провод для D1</span><span>термоусадка</span><span>флюс, припой</span></div>
+<h2 style="margin-top:32px">Перед первой банкой</h2>
+<ul class="warn">
+<li>Мультиметр в режиме прозвонки: красный щуп на магнит плюса, чёрный на магнит минуса. Пищать не должно.</li>
+<li>Подключите USB, в мониторе команда <code>v</code> показывает около 0 В.</li>
+<li>Тестируйте на негорючей поверхности. Ваша банка помечена FIRE HAZARD: если магнит соскользнул и замкнул её, сразу уберите контакт.</li>
+<li>Резистор 2.7 Ом после нескольких тестов подряд горячий, не берите его рукой.</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="band foot"><div class="in">Рисунок схематичный: плата нарисована крупнее, чем в жизни, чтобы читались подписи пинов. Синие провода — те, что уже припаяны к магнитам; их сопротивление учтёт калибровка R_LOAD.</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const steps=[
+['Общий вид','Так выглядит готовый тестер сверху. Синие провода у вас уже есть, остальное добавляется по шагам. Жмите «Далее».'],
+['1. Отпаять синий провод','Сейчас оба синих провода идут от магнитов к резистору, и банка между магнитами сразу разрядится через него. Отпаяйте от резистора тот провод, что идёт к магниту минуса. Провод к магниту плюса оставьте.'],
+['2. 15.8 кОм на транзистор','Положите транзистор надписью к себе. Припаяйте резистор 15.8 кОм к крайним ногам G и S, выгнув его дугой над средней ногой D. На выводы наденьте термоусадку, чтобы он не касался D.'],
+['3. Резистор → нога D','Новым красным проводом потолще (0.5 мм² и больше) соедините освободившийся вывод резистора 2.7 Ом со средней ногой D транзистора.'],
+['4. Магнит минуса → нога S','Освободившийся синий провод от магнита минуса припаяйте к ноге S, туда же, где вывод 15.8 кОм.'],
+['5. Нога G → пин D1','От ноги G ведите провод на пин D1 платы, впаяв в разрыв резистор 49.5 Ом. Подойдёт любой от 47 Ом до 1 кОм.'],
+['6. Плюс → A0 через 329 кОм','Тонкий жёлтый провод припаяйте к пластине магнита плюса отдельной каплей, рядом с синим, но не в ту же точку. Второй конец через резистор 329 кОм идёт на пин A0. Прошивка уже настроена под него: шкала A0 6.49 В.'],
+['7. Минус → пин G (GND)','Второй тонкий провод припаяйте к пластине магнита минуса тоже отдельной каплей и ведите на пин G платы: это земля, GND.'],
+['8. Проверка','До установки банки прозвоните магниты: не должно пищать. Подключите USB и наберите v в мониторе: около 0 В. Потом ставьте банку, тест начнётся сам.']
+];
+const g=document.getElementById('parts');
+let h='';
+const E=(s,body,cls)=>`<g data-s="${s}"${cls?` class="${cls}"`:''}>${body}</g>`;
+const wire=(d,c,w,s,dash)=>E(s,`<g filter="url(#shw)"><path d="${d}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="${w+2.5}" stroke-linecap="round" stroke-linejoin="round"${dash?' stroke-dasharray="10 8"':''}/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?' stroke-dasharray="10 8"':''}/></g><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="${Math.max(1,w*.28)}" transform="translate(-.7 -.9)" stroke-linecap="round"${dash?' stroke-dasharray="10 8"':''}/>`,dash?'only':'');
+const blob=(x,y,s,r=6.5)=>E(s,`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.85}" fill="url(#sol)" filter="url(#shw)"/>`);
+const ax=(x,y,rot,b,s)=>E(s,`<g transform="translate(${x} ${y}) rotate(${rot})" filter="url(#shw)"><rect x="-19" y="-7" width="38" height="14" rx="6.5" fill="url(#res)"/>${b.map((c,i)=>`<rect x="${-12+i*6+(i==3?4:0)}" y="-7" width="3.3" height="14" fill="${c}"/>`).join('')}</g>`);
+const tag=(x,y,t,s,a='start')=>{const w=t.length*7.4+16,x0=a=='end'?x-w:a=='middle'?x-w/2:x;return E(s,`<rect x="${x0}" y="${y-15}" width="${w}" height="22" rx="6" fill="#1b120b" fill-opacity=".84"/><text x="${x0+8}" y="${y}" font-family="Inter" font-size="13.5" font-weight="500" fill="#fff">${t}</text>`)};
+
+/* battery */
+h+=E('8',`<g filter="url(#dsh)"><rect x="170" y="120" width="390" height="100" rx="10" fill="url(#bat)"/><rect x="182" y="133" width="366" height="9" rx="4.5" fill="#fff" opacity=".4"/><rect x="166" y="124" width="8" height="92" rx="3" fill="url(#met)"/><rect x="556" y="124" width="8" height="92" rx="3" fill="url(#met)"/><rect x="562" y="146" width="12" height="48" rx="3" fill="url(#met)"/></g><g font-family="ui-monospace,monospace" font-size="14" fill="#1b1b1b" font-weight="600"><text x="360" y="168">FIRE HAZARD! NOT FOR</text><text x="360" y="185">VAPE! NEVER INSTALL,</text><text x="360" y="202">CARRY OR HANDLE!</text></g>`);
+/* magnets with plates */
+h+=E('1 4 6 7 8',`<g filter="url(#dsh)"><rect x="151" y="130" width="15" height="80" rx="3" fill="url(#met)"/><rect x="98" y="158" width="58" height="22" rx="2" fill="url(#tin)"/><rect x="576" y="130" width="15" height="80" rx="3" fill="url(#met)"/><rect x="586" y="158" width="58" height="22" rx="2" fill="url(#tin)"/></g>`);
+/* load resistor */
+h+=E('1 3 8',`<path d="M636 70 L660 70 M900 70 L925 70 L925 112" fill="none" stroke="#b9b9b9" stroke-width="3.5" filter="url(#shw)"/><g filter="url(#dsh)"><rect x="660" y="38" width="240" height="64" rx="4" fill="url(#cer)"/><rect x="666" y="44" width="228" height="10" rx="3" fill="#fff" opacity=".7"/><text x="780" y="84" text-anchor="middle" font-family="Inter" font-size="20" letter-spacing="3" fill="#7d7a73">10W2R7J</text></g>`);
+/* MOSFET, legs up (lying with label toward viewer, rotated) */
+h+=E('2 3 4 5 8',`<g filter="url(#dsh)"><g fill="url(#metx)"><rect x="736" y="300" width="4.5" height="66"/><rect x="757.7" y="300" width="4.5" height="66"/><rect x="779.5" y="300" width="4.5" height="66"/><rect x="733" y="364" width="10" height="17"/><rect x="755" y="364" width="10" height="17"/><rect x="777" y="364" width="10" height="17"/></g><rect x="720" y="380" width="80" height="76" rx="2" fill="url(#blk)"/><rect x="720" y="455" width="80" height="44" rx="3" fill="url(#met)"/><circle cx="760" cy="478" r="9" fill="#6b4524"/></g><text transform="rotate(180 760 420)" x="760" y="425" text-anchor="middle" font-family="Inter" font-weight="600" font-size="14" fill="#dcdcdc">CEP703AL</text><g font-family="Inter" font-weight="700" font-size="13" fill="#ffd84d" text-anchor="middle"><text x="738" y="397">S</text><text x="760" y="397">D</text><text x="782" y="397">G</text></g>`);
+/* 10k arch G–S */
+h+=E('2 8',`<path d="M738.5 358 C738.5 318 781.5 318 781.5 358" fill="none" stroke="#c9c9c9" stroke-width="2.4" filter="url(#shw)"/><path d="M738.5 356 C738.5 343 740 336 744 331 M781.5 356 C781.5 343 780 336 776 331" fill="none" stroke="#1c1c1c" stroke-width="6.5" stroke-linecap="round"/>`);
+h+=ax(760,326,0,['#6d3b1f','#1b1b1b','#ef7d1a','#c9a227'],'2 8');
+h+=blob(738.5,358,'2 4 8',5.5)+blob(781.5,358,'2 5 8',5.5);
+/* old wire ghost (step 1 only) */
+h+=wire('M116 178 C210 330 760 250 925 112','#2f7fd8',5,'1',true);
+h+=E('1',`<path d="M913 100 L937 124 M937 100 L913 124" stroke="#ff3b30" stroke-width="5" stroke-linecap="round"/>`,'only');
+h+=tag(880,160,'отпаять здесь','1','end').replace('<g data-s="1"','<g data-s="1" class="only"');
+/* wires */
+h+=wire('M636 72 C652 112 616 140 630 166','#2f7fd8',5,'8');
+h+=wire('M116 178 C130 300 560 330 690 285 C720 275 738.5 280 738.5 302','#2f7fd8',5,'4 8');
+h+=wire('M925 112 C925 220 760 210 760 302','#d63a2f',6,'3 8');
+h+=wire('M781.5 302 C781.5 288 830 285 845 320 L845 560 C845 600 870 610 900 610 L1195 610 C1215 610 1215 600 1215 580 L1215 365 C1215 352 1205 350 1172 350','#f08a24',3.6,'5 8');
+h+=wire('M600 166 C585 140 580 60 590 40 C595 25 610 20 630 20 L925 20 C940 20 945 28 945 40 L945 305 C945 318 955 320 978 320','#f5d02e',3,'6 8');
+h+=wire('M104 168 C70 168 50 185 50 230 L50 640 C50 660 60 665 80 665 L1220 665 C1238 665 1240 655 1240 640 L1240 485 C1240 472 1230 470 1172 470','#2b2b2b',3,'7 8');
+h+=ax(845,470,90,['#c62828','#c62828','#6d3b1f','#c9a227'],'5 8');
+h+=ax(945,205,90,['#6d3b1f','#1b1b1b','#f2c618','#c9a227'],'6 8');
+/* board */
+const L=['RST','A0','D0','D5','D6','D7','D8','3V3'],R=['TX','RX','D1','D2','D3','D4','G','5V'];
+let b=`<g filter="url(#dsh)"><rect x="960" y="250" width="230" height="310" rx="12" fill="url(#pcb)"/></g><rect x="1020" y="256" width="110" height="194" rx="3" fill="#163f86"/><path d="M1030 266 h18 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14" fill="none" stroke="#d9b45a" stroke-width="3"/><rect x="1028" y="296" width="94" height="146" rx="3" fill="url(#met)"/><g font-family="Inter" font-size="13" fill="#4a4a4a" text-anchor="middle"><text x="1075" y="352">ESP-12F</text><text x="1075" y="372">ESP8266MOD</text></g><rect x="1046" y="462" width="58" height="36" rx="2" fill="url(#blk)"/><rect x="990" y="524" width="22" height="16" rx="3" fill="#ddd"/><rect x="1052" y="540" width="46" height="24" rx="3" fill="url(#met)"/><g font-family="Inter" font-size="13" font-weight="600" fill="#fff">`;
+L.forEach((t,i)=>b+=`<text x="993" y="${295+30*i}">${t}</text>`);
+R.forEach((t,i)=>b+=`<text x="1159" y="${295+30*i}" text-anchor="end">${t}</text>`);
+b+='</g>';
+for(let i=0;i<8;i++)for(const x of[978,1172])b+=`<circle cx="${x}" cy="${290+30*i}" r="8.5" fill="url(#gold)"/><circle cx="${x}" cy="${290+30*i}" r="3.6" fill="#3a3a3a"/>`;
+h+=E('5 6 7 8',b);
+h+=E('5 8',`<circle cx="1172" cy="350" r="14" fill="none" stroke="#ffd84d" stroke-width="3"/>`)+E('6 8',`<circle cx="978" cy="320" r="14" fill="none" stroke="#ffd84d" stroke-width="3"/>`)+E('7 8',`<circle cx="1172" cy="470" r="14" fill="none" stroke="#ffd84d" stroke-width="3"/>`);
+/* solder joints */
+[[636,72,'8'],[630,166,'8'],[116,178,'4 8'],[738.5,302,'4 8'],[760,302,'3 8'],[925,112,'3 8'],[781.5,302,'5 8'],[1172,350,'5 8'],[600,166,'6 8'],[978,320,'6 8'],[104,168,'7 8'],[1172,470,'7 8']].forEach(p=>h+=blob(...p));
+/* labels in place */
+h+=tag(160,104,'− магнит','1 4 7 8','middle')+tag(610,236,'+ магнит','6 8','middle')+tag(780,128,'2.7 Ом, нагрузка','1 3 8','middle')+tag(760,530,'CEP703AL','2 3 4 5 8','middle')+tag(712,331,'15.8 кОм','2 8','end')+tag(866,475,'49.5 Ом','5 8')+tag(960,210,'329 кОм','6 8')+tag(1186,330,'D1','5 8')+tag(1182,520,'G = GND','7 8')+tag(1075,592,'USB → ноутбук','8','middle')+tag(915,300,'A0','6 8','end');
+g.innerHTML=h;
+
+const chips=document.getElementById('chips');
+chips.innerHTML=steps.map((s,i)=>`<button type="button" id="st${i}" aria-pressed="false">${i?i:'Всё'}</button>`).join('');
+const els=[...g.querySelectorAll('[data-s]')];
+const sh=document.getElementById('sh'),sp=document.getElementById('sp'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+let cur=0;
+function show(i){
+  cur=i;
+  for(const e of els){const s=e.dataset.s.split(' '),hit=s.includes(String(i));
+    e.style.opacity=e.classList.contains('only')?(hit?1:0):(i==0||hit?1:.17);}
+  sh.textContent=steps[i][0];sp.textContent=steps[i][1];
+  chips.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+  pv.disabled=i==0;nx.disabled=i==steps.length-1;
+  try{localStorage.setItem('irStep',i)}catch(e){}
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(2))});
+pv.addEventListener('click',()=>show(Math.max(0,cur-1)));
+nx.addEventListener('click',()=>show(Math.min(steps.length-1,cur+1)));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key=='ArrowRight')nx.click();if(e.key=='ArrowLeft')pv.click()});
+let s0=0;try{s0=+localStorage.getItem('irStep')||0}catch(e){}
+show(s0>=0&&s0<steps.length?s0:0);
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,9 @@
 
 Wemos D1 mini (ESP8266): V0 без нагрузки → импульс через 2.7 Ом (MOSFET CEP703AL) → V1,
 R = (V0 − V1) / I. Серия из 3 замеров, в ответ наименьший.
-Схема и пайка: https://claude.ai/artifact/7p92geRZiKe25kNrEXS3k5
+Схема и пайка: [docs/assembly.html](docs/assembly.html) — пошаговая интерактивная инструкция.
+GitHub не показывает HTML как страницу: откройте файл, нажмите «Download raw file»
+и откройте скачанный файл в браузере.
 
 | Папка | Что |
 |---|---|
@@ -10,6 +12,7 @@ R = (V0 − V1) / I. Серия из 3 замеров, в ответ наиме�
 | `web/index.html` | страница платы и приложения; `python3 make_page.py` → `page.h` |
 | `android/` | приложение (Java без Gradle): `bash android/build.sh` |
 | `case/` | задание на корпус и `check_overhangs.py` |
+| `docs/` | инструкция по сборке и пайке |
 
 ## Прошивка
 ```bash
