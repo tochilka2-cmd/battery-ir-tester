@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Значок: банка на тёмном фоне, зелёный терминал -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    
+    <path android:strokeColor="#3DFF7A" android:strokeWidth="5"
+        android:pathData="M38,30h32v52h-32z" />
+    <path android:fillColor="#3DFF7A" android:pathData="M47,22h14v8h-14z" />
+    <path android:fillColor="#3DFF7A" android:pathData="M45,58h18v4h-18z M52,51h4v18h-4z" />
+    <path android:fillColor="#1F8A43" android:pathData="M45,40h18v4h-18z" />
+</vector>

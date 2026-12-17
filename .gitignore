@@ -1,0 +1,7 @@
+android/build/
+android/assets/
+android/build/*.apk
+case/*.stl
+case/*.3mf
+case/*.glb
+__pycache__/
